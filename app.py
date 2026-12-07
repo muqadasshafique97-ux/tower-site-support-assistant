@@ -11,7 +11,9 @@ from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+# use the "data" folder if it exists, otherwise the data files sit next to app.py
+DATA_DIR = os.path.join(APP_DIR, "data") if os.path.isdir(os.path.join(APP_DIR, "data")) else APP_DIR
 EMBED_MODEL = "models/gemini-embedding-001"
 CHAT_MODEL = "gemini-3.5-flash-lite"
 DIAGRAM_THRESHOLD = 0.64
